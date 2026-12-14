@@ -1,0 +1,59 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: questra
+          POSTGRES_PASSWORD: questra_dev
+          POSTGRES_DB: questra_dev
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 5
+
+    env:
+      DATABASE_URL: postgresql://questra:questra_dev@localhost:5432/questra_dev?schema=public
+      SHADOW_DATABASE_URL: postgresql://questra:questra_dev@localhost:5432/questra_shadow?schema=public
+
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile
+      - run: psql "$DATABASE_URL" -c "CREATE DATABASE questra_shadow;"
+      - run: pnpm --filter @questra/api exec prisma migrate deploy
+      - name: Drift check (migrations vs Prisma schema)
+        run: |
+          pnpm --filter @questra/api exec prisma migrate diff \
+            --from-migrations prisma/migrations \
+            --to-schema-datamodel prisma/schema.prisma \
+            --shadow-database-url "$SHADOW_DATABASE_URL" \
+            --exit-code
+      - name: Drift check (migrations vs live database)
+        run: |
+          pnpm --filter @questra/api exec prisma migrate diff \
+            --from-migrations prisma/migrations \
+            --to-url "$DATABASE_URL" \
+            --shadow-database-url "$SHADOW_DATABASE_URL" \
+            --exit-code
+      - run: pnpm typecheck
+      - run: pnpm lint
+      - run: pnpm build
+      - run: pnpm test

@@ -1,0 +1,1 @@
+ALTER INDEX "competition_evaluation_criteria_competition_id_display_order_id" RENAME TO "idx_cec_comp_order";

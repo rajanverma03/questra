@@ -1,0 +1,1343 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// ============================================================================
+// Enums (snake_case PostgreSQL enum types)
+// ============================================================================
+
+enum PlatformRole {
+  SUPER_ADMIN
+  PLATFORM_ADMIN
+
+  @@map("platform_role")
+}
+
+enum GrantSource {
+  BOOTSTRAP
+  ADMIN
+
+  @@map("grant_source")
+}
+
+enum CompanyRole {
+  COMPANY_OWNER
+  COMPANY_MANAGER
+
+  @@map("company_role")
+}
+
+enum MembershipStatus {
+  ACTIVE
+  SUSPENDED
+  REVOKED
+
+  @@map("membership_status")
+}
+
+enum CompanyStatus {
+  ACTIVE
+  SUSPENDED
+
+  @@map("company_status")
+}
+
+enum CompanyVerificationStatus {
+  UNVERIFIED
+  PENDING
+  UNDER_REVIEW
+  VERIFIED
+  REJECTED
+  REVOKED
+
+  @@map("company_verification_status")
+}
+
+enum VerificationRecordStatus {
+  PENDING
+  UNDER_REVIEW
+  APPROVED
+  REJECTED
+  REVOKED
+  SUPERSEDED
+
+  @@map("verification_record_status")
+}
+
+enum IdentityChangeKind {
+  CREATED
+  IDENTITY_CHANGED
+  RESTORED
+
+  @@map("identity_change_kind")
+}
+
+enum InvitationStatus {
+  PENDING
+  ACCEPTED
+  DECLINED
+  REVOKED
+  EXPIRED
+
+  @@map("invitation_status")
+}
+
+enum InvitationSource {
+  OWNER_INVITE
+  OWNERSHIP_RECOVERY
+
+  @@map("invitation_source")
+}
+
+enum OwnershipRecoveryStatus {
+  PENDING_APPROVAL
+  APPROVED
+  REJECTED
+  CANCELLED
+  EXPIRED
+  COMPLETED
+
+  @@map("ownership_recovery_status")
+}
+
+enum OwnershipRecoveryReasonCode {
+  SOLE_OWNER_UNAVAILABLE
+  DISPUTE_RESOLUTION
+  ACCOUNT_COMPROMISE
+  LEGAL_ORDER
+
+  @@map("ownership_recovery_reason_code")
+}
+
+enum OwnershipRecoveryVerificationMethod {
+  GOVERNMENT_ID_AND_REGISTRY
+  NOTARIZED_AFFIDAVIT
+  COURT_ORDER
+  DOMAIN_DNS_AND_CORPORATE_EMAIL
+
+  @@map("ownership_recovery_verification_method")
+}
+
+enum NotificationType {
+  COMPANY_INVITATION_RECEIVED
+  OWNERSHIP_RECOVERY_INITIATED
+  OWNERSHIP_RECOVERY_DECIDED
+  COMPANY_VERIFICATION_DECIDED
+  COMPETITION_REGISTERED
+  COMPETITION_REGISTRATION_CANCELLED
+  TEAM_INVITATION_RECEIVED
+  TEAM_LEADERSHIP_TRANSFERRED
+  TEAM_COMPETITION_REGISTERED
+  TEAM_COMPETITION_WITHDRAWN
+  SUBMISSION_CREATED
+  SUBMISSION_WITHDRAWN
+  JUDGE_ASSIGNED
+  EVALUATION_SUBMITTED
+  RESULTS_PUBLISHED
+  RESULTS_RETRACTED
+  APPEAL_SUBMITTED
+  APPEAL_DECIDED
+  PRIZE_ALLOCATED
+  PAYOUT_COMPLETED
+  PAYOUT_MANUAL_REVIEW
+  COMPETITION_CANCELLED
+  SUPPORT_TICKET_UPDATED
+
+  @@map("notification_type")
+}
+
+enum RegistrationStatus {
+  REGISTERED
+  CANCELLED
+
+  @@map("registration_status")
+}
+
+enum TeamStatus {
+  ACTIVE
+  INACTIVE
+
+  @@map("team_status")
+}
+
+enum TeamRole {
+  LEADER
+  MEMBER
+
+  @@map("team_role")
+}
+
+enum TeamMembershipStatus {
+  ACTIVE
+  LEFT
+  REMOVED
+
+  @@map("team_membership_status")
+}
+
+enum SubmissionOwnerType {
+  SOLO
+  TEAM
+
+  @@map("submission_owner_type")
+}
+
+enum SubmissionStatus {
+  SUBMITTED
+  WITHDRAWN
+  DISQUALIFIED
+
+  @@map("submission_status")
+}
+
+enum JudgeAssignmentStatus {
+  ACTIVE
+  REVOKED
+
+  @@map("judge_assignment_status")
+}
+
+enum EvaluationStatus {
+  DRAFT
+  SUBMITTED
+
+  @@map("evaluation_status")
+}
+
+enum ResultStatus {
+  DRAFT
+  PENDING_APPROVAL
+  APPROVED
+  PUBLISHED
+  RETRACTED
+
+  @@map("result_status")
+}
+
+enum AppealCategory {
+  PROCEDURAL_ERROR
+  ELIGIBILITY
+  CONFLICT_OF_INTEREST
+  SCORE_CALCULATION
+
+  @@map("appeal_category")
+}
+
+enum AppealStatus {
+  SUBMITTED
+  UNDER_REVIEW
+  UPHELD
+  REJECTED
+  CORRECTION_REQUIRED
+
+  @@map("appeal_status")
+}
+
+enum PrizeType {
+  CASH
+  NON_CASH
+
+  @@map("prize_type")
+}
+
+enum PayoutStatus {
+  PENDING
+  APPROVED
+  PROCESSING
+  COMPLETED
+  FAILED
+  CANCELLED
+  MANUAL_REVIEW_REQUIRED
+
+  @@map("payout_status")
+}
+
+enum CancellationRequestStatus {
+  PENDING_APPROVAL
+  APPROVED
+  REJECTED
+  EXECUTED
+
+  @@map("cancellation_request_status")
+}
+
+enum ReportTargetType {
+  USER
+  COMPANY
+  COMPETITION
+  TEAM
+  SUBMISSION
+
+  @@map("report_target_type")
+}
+
+enum ReportStatus {
+  OPEN
+  UNDER_REVIEW
+  ACTION_REQUIRED
+  RESOLVED
+  DISMISSED
+
+  @@map("report_status")
+}
+
+enum SupportTicketStatus {
+  OPEN
+  IN_PROGRESS
+  WAITING_FOR_USER
+  RESOLVED
+  CLOSED
+
+  @@map("support_ticket_status")
+}
+
+enum NotificationChannel {
+  IN_APP
+  EMAIL
+
+  @@map("notification_channel")
+}
+
+enum CompetitionCategory {
+  WEB_DEVELOPMENT
+  APP_DEVELOPMENT
+  UI_UX_PRODUCT_DESIGN
+  AI_ML
+  DATA_ANALYTICS
+  GAME_DEVELOPMENT
+  CYBERSECURITY
+  CLOUD_DEVOPS
+  SOFTWARE_SYSTEMS_ENGINEERING
+
+  @@map("competition_category")
+}
+
+enum SkillLevel {
+  BEGINNER
+  INTERMEDIATE
+  ADVANCED
+
+  @@map("skill_level")
+}
+
+enum CompetitionFormat {
+  SOLO
+  TEAM
+
+  @@map("competition_format")
+}
+
+enum CompetitionStatus {
+  DRAFT
+  PUBLISHED
+  REGISTRATION_OPEN
+  REGISTRATION_CLOSED
+  IN_PROGRESS
+  COMPLETED
+  CANCELLED
+  ARCHIVED
+
+  @@map("competition_status")
+}
+
+enum FilePurpose {
+  COMPANY_VERIFICATION_DOC
+  COMPANY_LOGO
+  AVATAR
+
+  @@map("file_purpose")
+}
+
+enum FileStatus {
+  PENDING_UPLOAD
+  READY
+  QUARANTINED
+  PENDING_DELETION
+  DELETED
+
+  @@map("file_status")
+}
+
+enum AuditActorType {
+  USER
+  SYSTEM
+
+  @@map("audit_actor_type")
+}
+
+// ============================================================================
+// Better Auth Core Models
+// ============================================================================
+
+model User {
+  id            String   @id @default(cuid()) @map("id")
+  name          String   @map("name")
+  email         String   @unique @map("email")
+  emailVerified Boolean  @default(false) @map("email_verified")
+  image         String?  @map("image")
+  createdAt     DateTime @default(now()) @map("created_at")
+  updatedAt     DateTime @updatedAt @map("updated_at")
+
+  sessions Session[]
+  accounts Account[]
+
+  profile                UserProfile?                    @relation("UserProfileOwner")
+  suspendedProfiles      UserProfile[]                   @relation("UserProfileSuspender")
+  roleAssignments        UserRoleAssignment[]            @relation("RoleAssignee")
+  grantedRoles           UserRoleAssignment[]            @relation("RoleGranter")
+  revokedRoles           UserRoleAssignment[]            @relation("RoleRevoker")
+  createdCompanies       Company[]                       @relation("CompanyCreator")
+  deletedCompanies       Company[]                       @relation("CompanyDeleter")
+  createdCompetitions    Competition[]                   @relation("CompetitionCreator")
+  registrations          CompetitionRegistration[]
+  ledTeams               Team[]                          @relation("TeamLeader")
+  teamMemberships        TeamMembership[]
+  sentTeamInvitations    TeamInvitation[]                @relation("TeamInviter")
+  submissionVersions     SubmissionVersion[]             @relation("SubmissionVersionCreator")
+  submissionAttachments  SubmissionAttachment[]          @relation("SubmissionAttachmentUploader")
+  judgeAssignments       CompetitionJudgeAssignment[]    @relation("JudgeUser")
+  assignedJudges         CompetitionJudgeAssignment[]    @relation("JudgeAssigner")
+  evaluations            CompetitionEvaluation[]         @relation("EvaluationJudge")
+  createdResults         CompetitionResult[]             @relation("ResultCreator")
+  approvedResults        CompetitionResult[]             @relation("ResultApprover")
+  publishedResults       CompetitionResult[]             @relation("ResultPublisher")
+  appeals                CompetitionAppeal[]             @relation("AppealSubmitter")
+  assignedAppeals        CompetitionAppeal[]             @relation("AppealReviewer")
+  payoutRecipients       Payout[]                        @relation("PayoutRecipient")
+  approvedPayouts        Payout[]                        @relation("PayoutApprover")
+  executedPayouts        Payout[]                        @relation("PayoutExecutor")
+  cancellationRequests   CompetitionCancellationRequest[] @relation("CancellationRequester")
+  reviewedCancellations  CompetitionCancellationRequest[] @relation("CancellationReviewer")
+  executedCancellations  CompetitionCancellationRequest[] @relation("CancellationExecutor")
+  submittedReports       UserReport[]                    @relation("ReportSubmitter")
+  assignedReports        UserReport[]                    @relation("ReportModerator")
+  supportTickets         SupportTicket[]                 @relation("TicketCreator")
+  assignedTickets        SupportTicket[]                 @relation("TicketAssignee")
+  ticketMessages         SupportTicketMessage[]          @relation("TicketMessageAuthor")
+  companyMemberships     CompanyMembership[]             @relation("CompanyMember")
+  invitedMemberships     CompanyMembership[]             @relation("MembershipInviter")
+  changedMemberships     CompanyMembership[]             @relation("MembershipStatusChanger")
+  submittedVerifications CompanyVerification[]           @relation("VerificationSubmitter")
+  reviewedVerifications  CompanyVerification[]           @relation("VerificationReviewer")
+  revokedVerifications   CompanyVerification[]           @relation("VerificationRevoker")
+  resubmissionGrants     VerificationResubmissionGrant[] @relation("ResubmissionGranter")
+  identityChanges        CompanyIdentityHistory[]        @relation("IdentityChanger")
+  sentInvitations        CompanyInvitation[]             @relation("InvitationSender")
+  acceptedInvitations    CompanyInvitation[]             @relation("InvitationAcceptor")
+  revokedInvitations     CompanyInvitation[]             @relation("InvitationRevoker")
+  recoveryTargets        CompanyOwnershipRecovery[]      @relation("RecoveryTarget")
+  recoveryInitiations    CompanyOwnershipRecovery[]      @relation("RecoveryInitiator")
+  recoveryApprovals      CompanyOwnershipRecovery[]      @relation("RecoveryApprover")
+  notifications          Notification[]
+  uploadedFiles          StoredFile[]                    @relation("FileUploader")
+  auditLogs              AuditLog[]                      @relation("AuditActor")
+
+  @@map("users")
+}
+
+model Session {
+  id        String   @id @default(cuid()) @map("id")
+  expiresAt DateTime @map("expires_at")
+  token     String   @unique @map("token")
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+  ipAddress String?  @map("ip_address")
+  userAgent String?  @map("user_agent")
+  userId    String   @map("user_id")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+
+  @@index([userId])
+  @@index([expiresAt])
+  @@map("sessions")
+}
+
+model Account {
+  id                    String    @id @default(cuid()) @map("id")
+  accountId             String    @map("account_id")
+  providerId            String    @map("provider_id")
+  userId                String    @map("user_id")
+  accessToken           String?   @map("access_token")
+  refreshToken          String?   @map("refresh_token")
+  idToken               String?   @map("id_token")
+  accessTokenExpiresAt  DateTime? @map("access_token_expires_at")
+  refreshTokenExpiresAt DateTime? @map("refresh_token_expires_at")
+  scope                 String?   @map("scope")
+  password              String?   @map("password")
+  createdAt             DateTime  @default(now()) @map("created_at")
+  updatedAt             DateTime  @updatedAt @map("updated_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+
+  @@index([userId])
+  @@map("accounts")
+}
+
+model Verification {
+  id         String   @id @default(cuid()) @map("id")
+  identifier String   @map("identifier")
+  value      String   @map("value")
+  expiresAt  DateTime @map("expires_at")
+  createdAt  DateTime @default(now()) @map("created_at")
+  updatedAt  DateTime @updatedAt @map("updated_at")
+
+  @@index([identifier])
+  @@map("verifications")
+}
+
+// ============================================================================
+// Application Identity, Organization, File Registry & Audit Models
+// ============================================================================
+
+model UserProfile {
+  id               String    @id @default(cuid()) @map("id")
+  userId           String    @unique @map("user_id")
+  displayName      String    @map("display_name")
+  bio              String?   @map("bio")
+  avatarFileId     String?   @map("avatar_file_id")
+  suspendedAt      DateTime? @map("suspended_at")
+  suspendedById    String?   @map("suspended_by_id")
+  suspensionReason String?   @map("suspension_reason")
+  anonymizedAt     DateTime? @map("anonymized_at")
+  createdAt        DateTime  @default(now()) @map("created_at")
+  updatedAt        DateTime  @updatedAt @map("updated_at")
+
+  user        User        @relation("UserProfileOwner", fields: [userId], references: [id], onDelete: Restrict, onUpdate: Cascade)
+  avatarFile  StoredFile? @relation("ProfileAvatar", fields: [avatarFileId], references: [id], onDelete: Restrict, onUpdate: Cascade)
+  suspendedBy User?       @relation("UserProfileSuspender", fields: [suspendedById], references: [id], onDelete: Restrict, onUpdate: Cascade)
+
+  @@map("user_profiles")
+}
+
+model UserRoleAssignment {
+  id               String       @id @default(cuid()) @map("id")
+  userId           String       @map("user_id")
+  role             PlatformRole @map("role")
+  grantSource      GrantSource  @map("grant_source")
+  grantedById      String?      @map("granted_by_id")
+  revokedAt        DateTime?    @map("revoked_at")
+  revokedById      String?      @map("revoked_by_id")
+  revocationReason String?      @map("revocation_reason")
+  createdAt        DateTime     @default(now()) @map("created_at")
+
+  user      User  @relation("RoleAssignee", fields: [userId], references: [id], onDelete: Restrict, onUpdate: Cascade)
+  grantedBy User? @relation("RoleGranter", fields: [grantedById], references: [id], onDelete: Restrict, onUpdate: Cascade)
+  revokedBy User? @relation("RoleRevoker", fields: [revokedById], references: [id], onDelete: Restrict, onUpdate: Cascade)
+
+  @@index([userId, role])
+  @@map("user_role_assignments")
+}
+
+model ReservedCompanySlug {
+  slug      String   @id @map("slug")
+  companyId String   @map("company_id")
+  createdAt DateTime @default(now()) @map("created_at")
+
+  companies Company[] @relation("CompanyReservedSlug")
+
+  @@unique([slug, companyId], map: "uq_rcs_slug_company")
+  @@map("reserved_company_slugs")
+}
+
+model Company {
+  id                 String                    @id @default(cuid()) @map("id")
+  name               String                    @map("name")
+  slug               String                    @map("slug")
+  website            String?                   @map("website")
+  logoFileId         String?                   @map("logo_file_id")
+  status             CompanyStatus             @default(ACTIVE) @map("status")
+  verificationStatus CompanyVerificationStatus @default(UNVERIFIED) @map("verification_status")
+  verifiedAt         DateTime?                 @map("verified_at")
+  createdById        String                    @map("created_by_id")
+  deletedAt          DateTime?                 @map("deleted_at")
+  deletedById        String?                   @map("deleted_by_id")
+  createdAt          DateTime                  @default(now()) @map("created_at")
+  updatedAt          DateTime                  @updatedAt @map("updated_at")
+
+  createdBy          User                            @relation("CompanyCreator", fields: [createdById], references: [id], onDelete: Restrict, onUpdate: Cascade)
+  deletedBy          User?                           @relation("CompanyDeleter", fields: [deletedById], references: [id], onDelete: Restrict, onUpdate: Cascade)
+  logoFile           StoredFile?                     @relation("CompanyLogo", fields: [logoFileId], references: [id], onDelete: Restrict, onUpdate: Cascade)
+  reservedSlug       ReservedCompanySlug             @relation("CompanyReservedSlug", fields: [slug, id], references: [slug, companyId], onDelete: Restrict, onUpdate: Cascade)
+  memberships        CompanyMembership[]
+  verifications      CompanyVerification[]
+  resubmissionGrants VerificationResubmissionGrant[]
+  identityHistory    CompanyIdentityHistory[]
+  invitations        CompanyInvitation[]
+  ownershipRecoveries CompanyOwnershipRecovery[]
+  competitions        Competition[]
+  files              StoredFile[]                    @relation("CompanyFiles")
+  auditLogs          AuditLog[]
+
+  @@index([status, verificationStatus])
+  @@map("companies")
+}
+
+model CompanyMembership {
+  id                String           @id @default(cuid()) @map("id")
+  companyId         String           @map("company_id")
+  userId            String           @map("user_id")
+  role              CompanyRole      @map("role")
+  status            MembershipStatus @default(ACTIVE) @map("status")
+  invitedById       String?          @map("invited_by_id")
+  invitedAt         DateTime         @default(now()) @map("invited_at")
+  statusChangedById String?          @map("status_changed_by_id")
+  statusChangedAt   DateTime?        @map("status_changed_at")
+  statusReason      String?          @map("status_reason")
+  createdAt         DateTime         @default(now()) @map("created_at")
+  updatedAt         DateTime         @updatedAt @map("updated_at")
+
+  company             Company             @relation(fields: [companyId], references: [id], onDelete: Restrict, onUpdate: Cascade)
+  user                User                @relation("CompanyMember", fields: [userId], references: [id], onDelete: Restrict, onUpdate: Cascade)
+  invitedBy           User?               @relation("MembershipInviter", fields: [invitedById], references: [id], onDelete: Restrict, onUpdate: Cascade)
+  statusChangedBy     User?               @relation("MembershipStatusChanger", fields: [statusChangedById], references: [id], onDelete: Restrict, onUpdate: Cascade)
+  acceptedInvitations CompanyInvitation[] @relation("InvitationMembership")
+
+  @@unique([companyId, userId])
+  @@unique([id, companyId, userId], map: "uq_cm_id_company_user")
+  @@index([userId, status])
+  @@map("company_memberships")
+}
+
+model CompanyVerification {
+  id                   String                   @id @default(cuid()) @map("id")
+  companyId            String                   @map("company_id")
+  status               VerificationRecordStatus @default(PENDING) @map("status")
+  isLegacyBackfill     Boolean                  @default(false) @map("is_legacy_backfill")
+  legalName            String?                  @map("legal_name")
+  registrationNumber   String?                  @map("registration_number")
+  registrationCountry  String?                  @map("registration_country")
+  registeredAddress    String?                  @map("registered_address")
+  officialWebsite      String?                  @map("official_website")
+  submittedCompanyName String?                  @map("submitted_company_name")
+  submittedSlug        String?                  @map("submitted_slug")
+  submittedWebsite     String?                  @map("submitted_website")
+  submittedById        String?                  @map("submitted_by_id")
+  reviewedById         String?                  @map("reviewed_by_id")
+  reviewedAt           DateTime?                @map("reviewed_at")
+  decisionReason       String?                  @map("decision_reason")
+  internalNotes        String?                  @map("internal_notes")
+  revokedById          String?                  @map("revoked_by_id")
+  revokedAt            DateTime?                @map("revoked_at")
+  revocationReason     String?                  @map("revocation_reason")
+  createdAt            DateTime                 @default(now()) @map("created_at")
+  updatedAt            DateTime                 @updatedAt @map("updated_at")
+
+  company           Company                        @relation(fields: [companyId], references: [id], onDelete: Restrict, onUpdate: Cascade)
+  submittedBy       User?                          @relation("VerificationSubmitter", fields: [submittedById], references: [id], onDelete: Restrict, onUpdate: Cascade)
+  reviewedBy        User?                          @relation("VerificationReviewer", fields: [reviewedById], references: [id], onDelete: Restrict, onUpdate: Cascade)
+  revokedBy         User?                          @relation("VerificationRevoker", fields: [revokedById], references: [id], onDelete: Restrict, onUpdate: Cascade)
+  documents         CompanyVerificationDocument[]
+  consumedGrant     VerificationResubmissionGrant? @relation("ConsumedGrantVerification")
+  identityHistories CompanyIdentityHistory[]       @relation("HistoryApprovedVerification")
+
+  @@unique([id, companyId], map: "uq_cv_id_company")
+  @@index([companyId, status])
+  @@map("company_verifications")
+}
+
+model VerificationResubmissionGrant {
+  id                       String    @id @default(cuid()) @map("id")
+  companyId                String    @map("company_id")
+  grantedById              String    @map("granted_by_id")
+  reason                   String    @map("reason")
+  consumedAt               DateTime? @map("consumed_at")
+  consumedByVerificationId String?   @unique @map("consumed_by_verification_id")
+  consumedCompanyId        String?   @map("consumed_company_id")
+  createdAt                DateTime  @default(now()) @map("created_at")
+
+  company              Company              @relation(fields: [companyId], references: [id], onDelete: Restrict, onUpdate: Cascade)
+  grantedBy            User                 @relation("ResubmissionGranter", fields: [grantedById], references: [id], onDelete: Restrict, onUpdate: Cascade)
+  consumedVerification CompanyVerification? @relation("ConsumedGrantVerification", fields: [consumedByVerificationId, consumedCompanyId], references: [id, companyId], onDelete: Restrict, onUpdate: Cascade)
+
+  @@unique([consumedByVerificationId, consumedCompanyId], map: "uq_vrg_consumed_ver_company")
+  @@index([companyId, consumedAt])
+  @@map("verification_resubmission_grants")
+}
+
+model CompanyIdentityHistory {
+  id                         String                    @id @default(cuid()) @map("id")
+  companyId                  String                    @map("company_id")
+  name                       String                    @map("name")
+  slug                       String                    @map("slug")
+  website                    String?                   @map("website")
+  verificationStatusAtChange CompanyVerificationStatus @map("verification_status_at_change")
+  approvedVerificationId     String?                   @map("approved_verification_id")
+  changedById                String                    @map("changed_by_id")
+  changedAt                  DateTime                  @default(now()) @map("changed_at")
+  changeKind                 IdentityChangeKind        @map("change_kind")
+
+  company              Company              @relation(fields: [companyId], references: [id], onDelete: Restrict, onUpdate: Restrict)
+  changedBy            User                 @relation("IdentityChanger", fields: [changedById], references: [id], onDelete: Restrict, onUpdate: Restrict)
+  approvedVerification CompanyVerification? @relation("HistoryApprovedVerification", fields: [approvedVerificationId, companyId], references: [id, companyId], onDelete: Restrict, onUpdate: Restrict)
+
+  @@index([companyId, changedAt])
+  @@map("company_identity_history")
+}
+
+model CompanyInvitation {
+  id                String           @id @default(cuid()) @map("id")
+  companyId         String           @map("company_id")
+  invitedEmail      String           @map("invited_email") @db.VarChar(254)
+  role              CompanyRole      @map("role")
+  source            InvitationSource @default(OWNER_INVITE) @map("source")
+  recoveryRequestId String?          @unique @map("recovery_request_id")
+  status            InvitationStatus @default(PENDING) @map("status")
+  expiresAt         DateTime         @map("expires_at")
+  invitedById       String           @map("invited_by_id")
+  acceptedByUserId  String?          @map("accepted_by_user_id")
+  acceptedCompanyId String?          @map("accepted_company_id")
+  membershipId      String?          @map("membership_id")
+  respondedAt       DateTime?        @map("responded_at")
+  revokedById       String?          @map("revoked_by_id")
+  revokedAt         DateTime?        @map("revoked_at")
+  createdAt         DateTime         @default(now()) @map("created_at")
+  updatedAt         DateTime         @updatedAt @map("updated_at")
+
+  company    Company            @relation(fields: [companyId], references: [id], onDelete: Restrict, onUpdate: Cascade)
+  invitedBy  User               @relation("InvitationSender", fields: [invitedById], references: [id], onDelete: Restrict, onUpdate: Cascade)
+  acceptedBy User?              @relation("InvitationAcceptor", fields: [acceptedByUserId], references: [id], onDelete: Restrict, onUpdate: Cascade)
+  revokedBy       User?                     @relation("InvitationRevoker", fields: [revokedById], references: [id], onDelete: Restrict, onUpdate: Cascade)
+  recoveryRequest CompanyOwnershipRecovery? @relation("RecoveryInvitation", fields: [recoveryRequestId], references: [id], onDelete: Restrict, onUpdate: Cascade)
+  membership      CompanyMembership?        @relation("InvitationMembership", fields: [membershipId, acceptedCompanyId, acceptedByUserId], references: [id, companyId, userId], onDelete: Restrict, onUpdate: Cascade)
+
+  @@index([invitedEmail, status])
+  @@index([companyId, status])
+  @@map("company_invitations")
+}
+
+model CompanyVerificationDocument {
+  id             String   @id @default(cuid()) @map("id")
+  verificationId String   @map("verification_id")
+  companyId      String   @map("company_id")
+  fileId         String   @map("file_id")
+  createdAt      DateTime @default(now()) @map("created_at")
+
+  verification CompanyVerification @relation(fields: [verificationId, companyId], references: [id, companyId], onDelete: Restrict, onUpdate: Cascade)
+  file         StoredFile          @relation(fields: [fileId, companyId], references: [id, companyId], onDelete: Restrict, onUpdate: Cascade)
+
+  @@unique([verificationId, fileId])
+  @@map("company_verification_documents")
+}
+
+model StoredFile {
+  id             String      @id @default(cuid()) @map("id")
+  objectKey      String      @unique @map("object_key")
+  uploadedById   String      @map("uploaded_by_id")
+  companyId      String?     @map("company_id")
+  purpose        FilePurpose @map("purpose")
+  status         FileStatus  @default(PENDING_UPLOAD) @map("status")
+  mimeType       String      @map("mime_type")
+  sizeBytes      Int         @map("size_bytes")
+  checksumSha256 String?     @map("checksum_sha256")
+  expiresAt      DateTime?   @map("expires_at")
+  deletedAt      DateTime?   @map("deleted_at")
+  createdAt      DateTime    @default(now()) @map("created_at")
+
+  uploadedBy            User                          @relation("FileUploader", fields: [uploadedById], references: [id], onDelete: Restrict, onUpdate: Cascade)
+  company               Company?                      @relation("CompanyFiles", fields: [companyId], references: [id], onDelete: Restrict, onUpdate: Cascade)
+  profileAvatars        UserProfile[]                 @relation("ProfileAvatar")
+  companyLogos          Company[]                     @relation("CompanyLogo")
+  verificationDocuments CompanyVerificationDocument[]
+
+  @@unique([id, companyId])
+  @@index([uploadedById, purpose])
+  @@index([companyId, purpose])
+  @@map("stored_files")
+}
+
+model AuditLog {
+  id           String         @id @default(cuid()) @map("id")
+  actorType    AuditActorType @map("actor_type")
+  actorId      String?        @map("actor_id")
+  action       String         @map("action")
+  resourceType String         @map("resource_type")
+  resourceId   String         @map("resource_id")
+  companyId    String?        @map("company_id")
+  before       Json?          @map("before")
+  after        Json?          @map("after")
+  requestId    String?        @map("request_id")
+  ipAddress    String?        @map("ip_address") @db.Inet
+  createdAt    DateTime       @default(now()) @map("created_at")
+
+  actor   User?    @relation("AuditActor", fields: [actorId], references: [id], onDelete: Restrict, onUpdate: Restrict)
+  company Company? @relation(fields: [companyId], references: [id], onDelete: Restrict, onUpdate: Restrict)
+
+  @@index([resourceType, resourceId])
+  @@index([actorId, createdAt])
+  @@index([companyId, createdAt])
+  @@map("audit_logs")
+}
+
+model CompanyOwnershipRecovery {
+  id                    String                             @id @default(cuid()) @map("id")
+  companyId             String                             @map("company_id")
+  targetUserId          String                             @map("target_user_id")
+  initiatedById         String                             @map("initiated_by_id")
+  reasonCode            OwnershipRecoveryReasonCode        @map("reason_code")
+  verificationMethod    OwnershipRecoveryVerificationMethod @map("verification_method")
+  evidenceSummary       String                             @map("evidence_summary")
+  externalCaseReference String                             @map("external_case_reference")
+  status                OwnershipRecoveryStatus            @default(PENDING_APPROVAL) @map("status")
+  approvedById          String?                            @map("approved_by_id")
+  decidedAt             DateTime?                          @map("decided_at")
+  decisionReason        String?                            @map("decision_reason")
+  expiresAt             DateTime                           @map("expires_at")
+  createdAt             DateTime                           @default(now()) @map("created_at")
+  updatedAt             DateTime                           @updatedAt @map("updated_at")
+
+  company     Company            @relation(fields: [companyId], references: [id], onDelete: Restrict, onUpdate: Cascade)
+  targetUser  User               @relation("RecoveryTarget", fields: [targetUserId], references: [id], onDelete: Restrict, onUpdate: Cascade)
+  initiatedBy User               @relation("RecoveryInitiator", fields: [initiatedById], references: [id], onDelete: Restrict, onUpdate: Cascade)
+  approvedBy  User?              @relation("RecoveryApprover", fields: [approvedById], references: [id], onDelete: Restrict, onUpdate: Cascade)
+  invitation  CompanyInvitation? @relation("RecoveryInvitation")
+
+  @@index([companyId, status])
+  @@index([targetUserId, status])
+  @@map("company_ownership_recoveries")
+}
+
+model Notification {
+  id        String              @id @default(cuid()) @map("id")
+  userId    String              @map("user_id")
+  type      NotificationType    @map("type")
+  channel   NotificationChannel @default(IN_APP) @map("channel")
+  title     String              @map("title")
+  body      String              @map("body")
+  entityType String?            @map("entity_type")
+  entityId  String?             @map("entity_id")
+  dedupeKey String?             @unique @map("dedupe_key")
+  readAt    DateTime?           @map("read_at")
+  createdAt DateTime            @default(now()) @map("created_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+
+  @@index([userId, readAt, createdAt])
+  @@map("notifications")
+}
+
+model Competition {
+  id                  String              @id @default(cuid()) @map("id")
+  companyId           String              @map("company_id")
+  createdById         String              @map("created_by_id")
+  title               String              @map("title")
+  slug                String              @map("slug")
+  summary             String              @map("summary")
+  description         String              @map("description")
+  category            CompetitionCategory @map("category")
+  skillLevel          SkillLevel          @map("skill_level")
+  format              CompetitionFormat   @map("format")
+  status              CompetitionStatus   @default(DRAFT) @map("status")
+  minTeamSize         Int?                @map("min_team_size")
+  maxTeamSize         Int?                @map("max_team_size")
+  eligibilityCriteria String?             @map("eligibility_criteria")
+  registrationStartAt DateTime?           @map("registration_start_at")
+  registrationEndAt   DateTime?           @map("registration_end_at")
+  competitionStartAt  DateTime?           @map("competition_start_at")
+  competitionEndAt    DateTime?           @map("competition_end_at")
+  submissionDeadlineAt DateTime?          @map("submission_deadline_at")
+  publishedAt          DateTime?           @map("published_at")
+  criteriaFinalizedAt  DateTime?           @map("criteria_finalized_at")
+  archivedAt           DateTime?           @map("archived_at")
+  cancelledAt         DateTime?           @map("cancelled_at")
+  createdAt           DateTime            @default(now()) @map("created_at")
+  updatedAt           DateTime            @updatedAt @map("updated_at")
+
+  company           Company                       @relation(fields: [companyId], references: [id], onDelete: Restrict, onUpdate: Cascade)
+  createdBy         User                          @relation("CompetitionCreator", fields: [createdById], references: [id], onDelete: Restrict, onUpdate: Cascade)
+  registrations     CompetitionRegistration[]
+  teamRegistrations   CompetitionTeamRegistration[]
+  submissions         CompetitionSubmission[]
+  judgeAssignments    CompetitionJudgeAssignment[]
+  evaluationCriteria  CompetitionEvaluationCriterion[]
+  evaluations         CompetitionEvaluation[]
+  results             CompetitionResult[]
+  appeals             CompetitionAppeal[]
+  prizes              CompetitionPrize[]
+  prizeAllocations    WinnerPrizeAllocation[]
+  cancellationRequests CompetitionCancellationRequest[]
+
+  @@unique([companyId, slug], map: "uq_competitions_company_slug")
+  @@index([status, category, skillLevel, format])
+  @@index([companyId, status])
+  @@map("competitions")
+}
+
+model CompetitionRegistration {
+  id                 String             @id @default(cuid()) @map("id")
+  competitionId      String             @map("competition_id")
+  userId             String             @map("user_id")
+  status             RegistrationStatus @default(REGISTERED) @map("status")
+  registeredAt       DateTime           @default(now()) @map("registered_at")
+  cancelledAt        DateTime?          @map("cancelled_at")
+  cancellationReason String?            @map("cancellation_reason")
+  createdAt          DateTime           @default(now()) @map("created_at")
+  updatedAt          DateTime           @updatedAt @map("updated_at")
+
+  competition Competition @relation(fields: [competitionId], references: [id], onDelete: Restrict, onUpdate: Cascade)
+  user        User        @relation(fields: [userId], references: [id], onDelete: Restrict, onUpdate: Cascade)
+  submission  CompetitionSubmission? @relation("SoloSubmission")
+
+  @@unique([competitionId, userId], map: "uq_cr_competition_user")
+  @@index([userId, status])
+  @@index([competitionId, status])
+  @@map("competition_registrations")
+}
+
+model Team {
+  id        String     @id @default(cuid()) @map("id")
+  name      String     @map("name")
+  leaderId  String     @map("leader_id")
+  status    TeamStatus @default(ACTIVE) @map("status")
+  createdAt DateTime   @default(now()) @map("created_at")
+  updatedAt DateTime   @updatedAt @map("updated_at")
+
+  leader            User                          @relation("TeamLeader", fields: [leaderId], references: [id], onDelete: Restrict, onUpdate: Cascade)
+  memberships       TeamMembership[]
+  invitations       TeamInvitation[]
+  teamRegistrations CompetitionTeamRegistration[]
+
+  @@index([leaderId, status])
+  @@map("teams")
+}
+
+model TeamMembership {
+  id       String               @id @default(cuid()) @map("id")
+  teamId   String               @map("team_id")
+  userId   String               @map("user_id")
+  role     TeamRole             @default(MEMBER) @map("role")
+  status   TeamMembershipStatus @default(ACTIVE) @map("status")
+  joinedAt DateTime             @default(now()) @map("joined_at")
+  leftAt   DateTime?            @map("left_at")
+
+  team Team @relation(fields: [teamId], references: [id], onDelete: Restrict, onUpdate: Cascade)
+  user User @relation(fields: [userId], references: [id], onDelete: Restrict, onUpdate: Cascade)
+
+  @@unique([teamId, userId], map: "uq_tm_team_user")
+  @@index([userId, status])
+  @@map("team_memberships")
+}
+
+model TeamInvitation {
+  id           String           @id @default(cuid()) @map("id")
+  teamId       String           @map("team_id")
+  invitedEmail String           @map("invited_email") @db.VarChar(254)
+  status       InvitationStatus @default(PENDING) @map("status")
+  invitedById  String           @map("invited_by_id")
+  expiresAt    DateTime         @map("expires_at")
+  respondedAt  DateTime?        @map("responded_at")
+  createdAt    DateTime         @default(now()) @map("created_at")
+  updatedAt    DateTime         @updatedAt @map("updated_at")
+
+  team      Team @relation(fields: [teamId], references: [id], onDelete: Restrict, onUpdate: Cascade)
+  invitedBy User @relation("TeamInviter", fields: [invitedById], references: [id], onDelete: Restrict, onUpdate: Cascade)
+
+  @@index([invitedEmail, status])
+  @@index([teamId, status])
+  @@map("team_invitations")
+}
+
+model CompetitionTeamRegistration {
+  id                 String             @id @default(cuid()) @map("id")
+  competitionId      String             @map("competition_id")
+  teamId             String             @map("team_id")
+  status             RegistrationStatus @default(REGISTERED) @map("status")
+  registeredAt       DateTime           @default(now()) @map("registered_at")
+  cancelledAt        DateTime?          @map("cancelled_at")
+  cancellationReason String?            @map("cancellation_reason")
+  createdAt          DateTime           @default(now()) @map("created_at")
+  updatedAt          DateTime           @updatedAt @map("updated_at")
+
+  competition Competition @relation(fields: [competitionId], references: [id], onDelete: Restrict, onUpdate: Cascade)
+  team        Team        @relation(fields: [teamId], references: [id], onDelete: Restrict, onUpdate: Cascade)
+  submission  CompetitionSubmission? @relation("TeamSubmission")
+
+  @@unique([competitionId, teamId], map: "uq_ctr_competition_team")
+  @@index([teamId, status])
+  @@index([competitionId, status])
+  @@map("competition_team_registrations")
+}
+
+model CompetitionSubmission {
+  id                 String              @id @default(cuid()) @map("id")
+  competitionId      String              @map("competition_id")
+  ownerType          SubmissionOwnerType @map("owner_type")
+  soloRegistrationId String?             @unique @map("solo_registration_id")
+  teamRegistrationId String?             @unique @map("team_registration_id")
+  status             SubmissionStatus    @default(SUBMITTED) @map("status")
+  withdrawnAt        DateTime?           @map("withdrawn_at")
+  withdrawalReason   String?             @map("withdrawal_reason")
+  createdAt          DateTime            @default(now()) @map("created_at")
+  updatedAt          DateTime            @updatedAt @map("updated_at")
+
+  competition      Competition                  @relation(fields: [competitionId], references: [id], onDelete: Restrict, onUpdate: Cascade)
+  soloRegistration CompetitionRegistration?     @relation("SoloSubmission", fields: [soloRegistrationId], references: [id], onDelete: Restrict, onUpdate: Cascade)
+  teamRegistration CompetitionTeamRegistration? @relation("TeamSubmission", fields: [teamRegistrationId], references: [id], onDelete: Restrict, onUpdate: Cascade)
+  versions         SubmissionVersion[]
+  evaluations      CompetitionEvaluation[]
+  winners          CompetitionWinner[]
+  feedbacks        ResultFeedback[]
+  appeals          CompetitionAppeal[]
+
+  @@index([competitionId, status])
+  @@map("competition_submissions")
+}
+
+model SubmissionVersion {
+  id                     String   @id @default(cuid()) @map("id")
+  submissionId           String   @map("submission_id")
+  versionNumber          Int      @map("version_number")
+  description            String   @map("description")
+  repositoryUrl          String?  @map("repository_url")
+  demoUrl                String?  @map("demo_url")
+  videoUrl               String?  @map("video_url")
+  documentUrl            String?  @map("document_url")
+  aiAssistanceDisclosure String?  @map("ai_assistance_disclosure")
+  createdById            String   @map("created_by_id")
+  submittedAt            DateTime @default(now()) @map("submitted_at")
+  createdAt              DateTime @default(now()) @map("created_at")
+
+  submission  CompetitionSubmission  @relation(fields: [submissionId], references: [id], onDelete: Restrict, onUpdate: Restrict)
+  createdBy   User                   @relation("SubmissionVersionCreator", fields: [createdById], references: [id], onDelete: Restrict, onUpdate: Restrict)
+  attachments SubmissionAttachment[]
+
+  @@unique([submissionId, versionNumber], map: "uq_sv_submission_version")
+  @@map("submission_versions")
+}
+
+model SubmissionAttachment {
+  id                  String     @id @default(cuid()) @map("id")
+  submissionVersionId String     @map("submission_version_id")
+  originalFilename    String     @map("original_filename")
+  mimeType            String     @map("mime_type")
+  sizeBytes           Int        @map("size_bytes")
+  storageKey          String     @unique @map("storage_key")
+  uploadedById        String     @map("uploaded_by_id")
+  status              FileStatus @default(PENDING_UPLOAD) @map("status")
+  createdAt           DateTime   @default(now()) @map("created_at")
+
+  submissionVersion SubmissionVersion @relation(fields: [submissionVersionId], references: [id], onDelete: Restrict, onUpdate: Cascade)
+  uploadedBy        User              @relation("SubmissionAttachmentUploader", fields: [uploadedById], references: [id], onDelete: Restrict, onUpdate: Cascade)
+
+  @@index([submissionVersionId])
+  @@map("submission_attachments")
+}
+
+model CompetitionJudgeAssignment {
+  id           String                @id @default(cuid()) @map("id")
+  competitionId String               @map("competition_id")
+  judgeId      String                @map("judge_id")
+  assignedById String                @map("assigned_by_id")
+  status       JudgeAssignmentStatus @default(ACTIVE) @map("status")
+  assignedAt   DateTime              @default(now()) @map("assigned_at")
+  revokedAt    DateTime?             @map("revoked_at")
+  createdAt    DateTime              @default(now()) @map("created_at")
+  updatedAt    DateTime              @updatedAt @map("updated_at")
+
+  competition Competition             @relation(fields: [competitionId], references: [id], onDelete: Restrict, onUpdate: Cascade)
+  judge       User                    @relation("JudgeUser", fields: [judgeId], references: [id], onDelete: Restrict, onUpdate: Cascade)
+  assignedBy  User                    @relation("JudgeAssigner", fields: [assignedById], references: [id], onDelete: Restrict, onUpdate: Cascade)
+  evaluations CompetitionEvaluation[]
+
+  @@index([competitionId, status])
+  @@index([judgeId, status])
+  @@map("competition_judge_assignments")
+}
+
+model CompetitionEvaluationCriterion {
+  id            String   @id @default(cuid()) @map("id")
+  competitionId String   @map("competition_id")
+  name          String   @map("name")
+  description   String   @map("description")
+  maxScore      Int      @map("max_score")
+  weight        Int      @map("weight")
+  displayOrder  Int      @map("display_order")
+  createdAt     DateTime @default(now()) @map("created_at")
+
+  competition Competition                @relation(fields: [competitionId], references: [id], onDelete: Restrict, onUpdate: Cascade)
+  scores      CompetitionEvaluationScore[]
+
+  @@index([competitionId, displayOrder], map: "idx_cec_comp_order")
+  @@map("competition_evaluation_criteria")
+}
+
+model CompetitionEvaluation {
+  id               String           @id @default(cuid()) @map("id")
+  competitionId    String           @map("competition_id")
+  submissionId     String           @map("submission_id")
+  assignmentId     String           @map("assignment_id")
+  judgeId          String           @map("judge_id")
+  status           EvaluationStatus @default(DRAFT) @map("status")
+  weightedTotal    Float?           @map("weighted_total")
+  feedback         String?          @map("feedback")
+  privateNotes     String?          @map("private_notes")
+  submittedAt      DateTime?        @map("submitted_at")
+  lockedAt         DateTime?        @map("locked_at")
+  createdAt        DateTime         @default(now()) @map("created_at")
+  updatedAt        DateTime         @updatedAt @map("updated_at")
+
+  competition Competition                  @relation(fields: [competitionId], references: [id], onDelete: Restrict, onUpdate: Cascade)
+  submission  CompetitionSubmission        @relation(fields: [submissionId], references: [id], onDelete: Restrict, onUpdate: Cascade)
+  assignment  CompetitionJudgeAssignment   @relation(fields: [assignmentId], references: [id], onDelete: Restrict, onUpdate: Cascade)
+  judge       User                         @relation("EvaluationJudge", fields: [judgeId], references: [id], onDelete: Restrict, onUpdate: Cascade)
+  scores      CompetitionEvaluationScore[]
+
+  @@unique([submissionId, judgeId], map: "uq_ce_submission_judge")
+  @@index([competitionId, status])
+  @@map("competition_evaluations")
+}
+
+model CompetitionEvaluationScore {
+  id           String @id @default(cuid()) @map("id")
+  evaluationId String @map("evaluation_id")
+  criterionId  String @map("criterion_id")
+  score        Int    @map("score")
+
+  evaluation CompetitionEvaluation          @relation(fields: [evaluationId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+  criterion  CompetitionEvaluationCriterion @relation(fields: [criterionId], references: [id], onDelete: Restrict, onUpdate: Cascade)
+
+  @@unique([evaluationId, criterionId], map: "uq_ces_evaluation_criterion")
+  @@map("competition_evaluation_scores")
+}
+
+model CompetitionResult {
+  id               String       @id @default(cuid()) @map("id")
+  competitionId    String       @map("competition_id")
+  versionNumber    Int          @map("version_number")
+  status           ResultStatus @default(DRAFT) @map("status")
+  createdById      String       @map("created_by_id")
+  approvedById     String?      @map("approved_by_id")
+  publishedById    String?      @map("published_by_id")
+  approvedAt       DateTime?    @map("approved_at")
+  publishedAt      DateTime?    @map("published_at")
+  retractedAt      DateTime?    @map("retracted_at")
+  retractionReason String?      @map("retraction_reason")
+  createdAt        DateTime     @default(now()) @map("created_at")
+  updatedAt        DateTime     @updatedAt @map("updated_at")
+
+  competition Competition         @relation(fields: [competitionId], references: [id], onDelete: Restrict, onUpdate: Cascade)
+  createdBy   User                @relation("ResultCreator", fields: [createdById], references: [id], onDelete: Restrict, onUpdate: Cascade)
+  approvedBy  User?               @relation("ResultApprover", fields: [approvedById], references: [id], onDelete: Restrict, onUpdate: Cascade)
+  publishedBy User?               @relation("ResultPublisher", fields: [publishedById], references: [id], onDelete: Restrict, onUpdate: Cascade)
+  winners     CompetitionWinner[]
+  feedbacks   ResultFeedback[]
+  appeals     CompetitionAppeal[]
+  allocations WinnerPrizeAllocation[]
+
+  @@unique([competitionId, versionNumber], map: "uq_cres_comp_version")
+  @@index([competitionId, status])
+  @@map("competition_results")
+}
+
+model CompetitionWinner {
+  id               String   @id @default(cuid()) @map("id")
+  resultId         String   @map("result_id")
+  submissionId     String   @map("submission_id")
+  rank             Int      @map("rank")
+  finalScore       Float    @map("final_score")
+  awardTitle       String   @map("award_title")
+  prizeDescription String?  @map("prize_description")
+  createdAt        DateTime @default(now()) @map("created_at")
+
+  result     CompetitionResult     @relation(fields: [resultId], references: [id], onDelete: Restrict, onUpdate: Cascade)
+  submission CompetitionSubmission @relation(fields: [submissionId], references: [id], onDelete: Restrict, onUpdate: Cascade)
+  allocations WinnerPrizeAllocation[]
+
+  @@unique([resultId, rank], map: "uq_cw_result_rank")
+  @@unique([resultId, submissionId], map: "uq_cw_result_submission")
+  @@map("competition_winners")
+}
+
+model ResultFeedback {
+  id           String   @id @default(cuid()) @map("id")
+  resultId     String   @map("result_id")
+  submissionId String   @map("submission_id")
+  finalScore   Float    @map("final_score")
+  feedbackText String?  @map("feedback_text")
+  createdAt    DateTime @default(now()) @map("created_at")
+
+  result     CompetitionResult     @relation(fields: [resultId], references: [id], onDelete: Restrict, onUpdate: Cascade)
+  submission CompetitionSubmission @relation(fields: [submissionId], references: [id], onDelete: Restrict, onUpdate: Cascade)
+
+  @@unique([resultId, submissionId], map: "uq_rf_result_submission")
+  @@map("result_feedbacks")
+}
+
+model CompetitionAppeal {
+  id              String         @id @default(cuid()) @map("id")
+  competitionId   String         @map("competition_id")
+  resultId        String         @map("result_id")
+  appellantId     String         @map("appellant_id")
+  submissionId    String         @map("submission_id")
+  category        AppealCategory @map("category")
+  explanation     String         @map("explanation")
+  evidenceMeta    String?        @map("evidence_meta")
+  status          AppealStatus   @default(SUBMITTED) @map("status")
+  reviewerId      String?        @map("reviewer_id")
+  decisionReason  String?        @map("decision_reason")
+  submittedAt     DateTime       @default(now()) @map("submitted_at")
+  reviewedAt      DateTime?      @map("reviewed_at")
+  resolvedAt      DateTime?      @map("resolved_at")
+  createdAt       DateTime       @default(now()) @map("created_at")
+  updatedAt       DateTime       @updatedAt @map("updated_at")
+
+  competition Competition           @relation(fields: [competitionId], references: [id], onDelete: Restrict, onUpdate: Cascade)
+  result      CompetitionResult     @relation(fields: [resultId], references: [id], onDelete: Restrict, onUpdate: Cascade)
+  appellant   User                  @relation("AppealSubmitter", fields: [appellantId], references: [id], onDelete: Restrict, onUpdate: Cascade)
+  submission  CompetitionSubmission @relation(fields: [submissionId], references: [id], onDelete: Restrict, onUpdate: Cascade)
+  reviewer    User?                 @relation("AppealReviewer", fields: [reviewerId], references: [id], onDelete: Restrict, onUpdate: Cascade)
+
+  @@index([competitionId, status])
+  @@index([appellantId, resultId, category])
+  @@map("competition_appeals")
+}
+
+model CompetitionPrize {
+  id            String    @id @default(cuid()) @map("id")
+  competitionId String    @map("competition_id")
+  name          String    @map("name")
+  description   String?   @map("description")
+  prizeType     PrizeType @map("prize_type")
+  amountMinor   Int?      @map("amount_minor")
+  currency      String?   @map("currency")
+  eligibleRank  Int       @map("eligible_rank")
+  createdAt     DateTime  @default(now()) @map("created_at")
+  updatedAt     DateTime  @updatedAt @map("updated_at")
+
+  competition Competition             @relation(fields: [competitionId], references: [id], onDelete: Restrict, onUpdate: Cascade)
+  allocations WinnerPrizeAllocation[]
+
+  @@index([competitionId, eligibleRank])
+  @@map("competition_prizes")
+}
+
+model WinnerPrizeAllocation {
+  id            String   @id @default(cuid()) @map("id")
+  competitionId String   @map("competition_id")
+  resultId      String   @map("result_id")
+  winnerId      String   @map("winner_id")
+  prizeId       String   @map("prize_id")
+  createdAt     DateTime @default(now()) @map("created_at")
+
+  competition Competition       @relation(fields: [competitionId], references: [id], onDelete: Restrict, onUpdate: Cascade)
+  result      CompetitionResult @relation(fields: [resultId], references: [id], onDelete: Restrict, onUpdate: Cascade)
+  winner      CompetitionWinner @relation(fields: [winnerId], references: [id], onDelete: Restrict, onUpdate: Cascade)
+  prize       CompetitionPrize  @relation(fields: [prizeId], references: [id], onDelete: Restrict, onUpdate: Cascade)
+  payout      Payout?
+
+  @@unique([winnerId, prizeId], map: "uq_wpa_winner_prize")
+  @@index([competitionId, resultId])
+  @@map("winner_prize_allocations")
+}
+
+model Payout {
+  id                    String       @id @default(cuid()) @map("id")
+  allocationId          String       @unique @map("allocation_id")
+  recipientUserId       String       @map("recipient_user_id")
+  amountMinor           Int          @map("amount_minor")
+  currency              String       @default("INR") @map("currency")
+  status                PayoutStatus @default(PENDING) @map("status")
+  approvedById          String?      @map("approved_by_id")
+  executedById          String?      @map("executed_by_id")
+  approvedAt            DateTime?    @map("approved_at")
+  executedAt            DateTime?    @map("executed_at")
+  externalReference     String?      @map("external_reference")
+  failureReason         String?      @map("failure_reason")
+  manualReviewRequired  Boolean      @default(false) @map("manual_review_required")
+  manualReviewReason    String?      @map("manual_review_reason")
+  createdAt             DateTime     @default(now()) @map("created_at")
+  updatedAt             DateTime     @updatedAt @map("updated_at")
+
+  allocation    WinnerPrizeAllocation @relation(fields: [allocationId], references: [id], onDelete: Restrict, onUpdate: Cascade)
+  recipientUser User                  @relation("PayoutRecipient", fields: [recipientUserId], references: [id], onDelete: Restrict, onUpdate: Cascade)
+  approvedBy    User?                 @relation("PayoutApprover", fields: [approvedById], references: [id], onDelete: Restrict, onUpdate: Cascade)
+  executedBy    User?                 @relation("PayoutExecutor", fields: [executedById], references: [id], onDelete: Restrict, onUpdate: Cascade)
+
+  @@index([recipientUserId, status])
+  @@index([status, manualReviewRequired])
+  @@map("payouts")
+}
+
+model CompetitionCancellationRequest {
+  id             String                    @id @default(cuid()) @map("id")
+  competitionId  String                    @map("competition_id")
+  requestedById  String                    @map("requested_by_id")
+  reason         String                    @map("reason")
+  status         CancellationRequestStatus @default(PENDING_APPROVAL) @map("status")
+  reviewedById   String?                   @map("reviewed_by_id")
+  decisionReason String?                   @map("decision_reason")
+  reviewedAt     DateTime?                 @map("reviewed_at")
+  executedById   String?                   @map("executed_by_id")
+  executedAt     DateTime?                 @map("executed_at")
+  createdAt      DateTime                  @default(now()) @map("created_at")
+  updatedAt      DateTime                  @updatedAt @map("updated_at")
+
+  competition Competition @relation(fields: [competitionId], references: [id], onDelete: Restrict, onUpdate: Cascade)
+  requestedBy User        @relation("CancellationRequester", fields: [requestedById], references: [id], onDelete: Restrict, onUpdate: Cascade)
+  reviewedBy  User?       @relation("CancellationReviewer", fields: [reviewedById], references: [id], onDelete: Restrict, onUpdate: Cascade)
+  executedBy  User?       @relation("CancellationExecutor", fields: [executedById], references: [id], onDelete: Restrict, onUpdate: Cascade)
+
+  @@index([competitionId, status])
+  @@map("competition_cancellation_requests")
+}
+
+model UserReport {
+  id            String           @id @default(cuid()) @map("id")
+  reporterId    String           @map("reporter_id")
+  targetType    ReportTargetType @map("target_type")
+  targetId      String           @map("target_id")
+  category      String           @map("category")
+  description   String           @map("description")
+  status        ReportStatus     @default(OPEN) @map("status")
+  moderatorId   String?          @map("moderator_id")
+  internalNotes String?          @map("internal_notes")
+  resolution    String?          @map("resolution")
+  resolvedAt    DateTime?        @map("resolved_at")
+  createdAt     DateTime         @default(now()) @map("created_at")
+  updatedAt     DateTime         @updatedAt @map("updated_at")
+
+  reporter  User  @relation("ReportSubmitter", fields: [reporterId], references: [id], onDelete: Restrict, onUpdate: Cascade)
+  moderator User? @relation("ReportModerator", fields: [moderatorId], references: [id], onDelete: Restrict, onUpdate: Cascade)
+
+  @@index([reporterId, status])
+  @@index([targetType, targetId])
+  @@map("user_reports")
+}
+
+model SupportTicket {
+  id           String              @id @default(cuid()) @map("id")
+  userId       String              @map("user_id")
+  subject      String              @map("subject")
+  category     String              @map("category")
+  status       SupportTicketStatus @default(OPEN) @map("status")
+  assignedToId String?             @map("assigned_to_id")
+  createdAt    DateTime            @default(now()) @map("created_at")
+  updatedAt    DateTime            @updatedAt @map("updated_at")
+
+  user       User                   @relation("TicketCreator", fields: [userId], references: [id], onDelete: Restrict, onUpdate: Cascade)
+  assignedTo User?                  @relation("TicketAssignee", fields: [assignedToId], references: [id], onDelete: Restrict, onUpdate: Cascade)
+  messages   SupportTicketMessage[]
+
+  @@index([userId, status])
+  @@index([status, assignedToId])
+  @@map("support_tickets")
+}
+
+model SupportTicketMessage {
+  id         String   @id @default(cuid()) @map("id")
+  ticketId   String   @map("ticket_id")
+  authorId   String   @map("author_id")
+  body       String   @map("body")
+  isInternal Boolean  @default(false) @map("is_internal")
+  createdAt  DateTime @default(now()) @map("created_at")
+
+  ticket SupportTicket @relation(fields: [ticketId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+  author User          @relation("TicketMessageAuthor", fields: [authorId], references: [id], onDelete: Restrict, onUpdate: Cascade)
+
+  @@index([ticketId, createdAt])
+  @@map("support_ticket_messages")
+}

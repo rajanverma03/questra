@@ -1,0 +1,36 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: questra-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: questra
+      POSTGRES_PASSWORD: questra_dev
+      POSTGRES_DB: questra
+    ports:
+      - "5432:5432"
+    volumes:
+      - questra_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U questra -d questra"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  redis:
+    image: redis:7-alpine
+    container_name: questra-redis
+    restart: unless-stopped
+    ports:
+      - "6379:6379"
+    volumes:
+      - questra_redisdata:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  questra_pgdata:
+  questra_redisdata:
